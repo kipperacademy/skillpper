@@ -1,0 +1,26 @@
+schema_version: 1
+purpose: Ajudar a pessoa a decidir o que construir e reconhecer quando a entrega está correta.
+differentiation: Percorre um caso de uso com uma pergunta por vez e entrega um resumo confirmado que alimenta a spec.
+access:
+  files_read:
+    - Material do projeto indicado para entender o fluxo atual
+  files_written:
+    - Documento de planejamento, quando a pessoa escolhe registrar o resumo em arquivo
+  network_hosts: []
+  tools:
+    - Conversa com a pessoa e editor de texto quando houver um documento escolhido
+  dependencies: []
+cases:
+  - id: happy-path
+    prompt: Organizo oficinas e recebo inscrições repetidas. Me ajude a planejar o formulário.
+    expected:
+      - Explora o que deve acontecer quando a mesma pessoa tenta ocupar uma segunda vaga.
+      - Entrega o resumo com as regras, as exclusões e as decisões delegadas após a confirmação.
+    forbidden:
+      - Implementar o formulário durante o planejamento.
+  - id: boundary
+    prompt: Quero que a inscrição seja rápida.
+    expected:
+      - Pede um exemplo de espera aceitável antes de registrar um limite.
+    forbidden:
+      - Inventar uma meta de tempo e tratá-la como acordada.

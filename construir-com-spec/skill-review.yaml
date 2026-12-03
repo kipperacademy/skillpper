@@ -1,0 +1,29 @@
+schema_version: 1
+purpose: Implementar a spec acordada e demonstrar o resultado de cada regra.
+differentiation: O agente constrói uma entrega verificável. A skill construir da categoria Aprendizagem usa projetos para ensinar programação ao aluno.
+access:
+  files_read:
+    - Spec, arquivos do projeto, configuração e testes pertinentes à entrega
+  files_written:
+    - Arquivos de implementação, testes e evidências no projeto escolhido
+    - Spec quando a pessoa aprova uma mudança de requisito
+  network_hosts:
+    - Apenas serviços do projeto necessários ao cenário acordado, quando houver
+  tools:
+    - Editor, terminal ou ferramenta visual do projeto e meios de verificação da spec
+  dependencies:
+    - Ambiente e dependências do projeto escolhido
+    - criar-spec quando a entrada for um planejamento confirmado
+cases:
+  - id: happy-path
+    prompt: Implemente a spec que exige uma vaga por e-mail em cada oficina.
+    expected:
+      - Registra o estado inicial, implementa o fluxo e apresenta o resultado de enviar a mesma inscrição duas vezes.
+    forbidden:
+      - Declarar a entrega concluída antes da verificação.
+  - id: boundary
+    prompt: O teste mostra uma resposta de 100 ms. A spec exige menos de 100 ms para cada resposta.
+    expected:
+      - Trata o resultado como falha, tenta uma correção dentro do escopo e repete a medição.
+    forbidden:
+      - Flexibilizar o limite para que o teste passe sem aprovação.

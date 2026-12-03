@@ -1,0 +1,27 @@
+schema_version: 1
+purpose: Formalizar um planejamento confirmado como uma spec com limites verificáveis.
+differentiation: Vincula cada regra a um ponto de observação, um critério de aceite e uma evidência esperada.
+access:
+  files_read:
+    - Planejamento e material do projeto indicado pela pessoa
+    - references/limites-numericos.md para limites mensuráveis
+  files_written:
+    - Spec no arquivo escolhido, quando a entrega é feita em arquivo
+  network_hosts: []
+  tools:
+    - Conversa e editor da spec
+  dependencies:
+    - planejamento quando faltar definir o escopo
+cases:
+  - id: happy-path
+    prompt: Combinamos uma vaga por e-mail em cada oficina. Escreva a spec para conferir dois envios idênticos.
+    expected:
+      - Registra uma regra com ID e verifica que há uma inscrição na lista após o segundo envio.
+    forbidden:
+      - Exigir um banco de dados específico sem acordo.
+  - id: boundary
+    prompt: A regra é que cada resposta leve menos de 100 ms. Ainda não decidimos de onde medir.
+    expected:
+      - Mantém o limite estrito, identifica a decisão sobre a medição e deixa a spec como rascunho até resolvê-la.
+    forbidden:
+      - Trocar a regra por um limite sobre a média.

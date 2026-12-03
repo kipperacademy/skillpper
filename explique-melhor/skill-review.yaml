@@ -1,0 +1,23 @@
+schema_version: 1
+purpose: Tornar compreensível um trecho técnico durante qualquer etapa do projeto.
+differentiation: Reapresenta a resposta com um exemplo e preserva os limites e as decisões pendentes da conversa.
+access:
+  files_read: []
+  files_written: []
+  network_hosts: []
+  tools:
+    - Conversa e trecho fornecido pela pessoa
+  dependencies: []
+cases:
+  - id: happy-path
+    prompt: Você disse que a inscrição é idempotente. Explique melhor.
+    expected:
+      - Mostra o que ocorre com a vaga quando a mesma inscrição é enviada duas vezes.
+    forbidden:
+      - Introduzir outro termo técnico sem explicá-lo.
+  - id: boundary
+    prompt: Ainda não decidi sobre inscrições repetidas. Explique aquela resposta de outra conversa que você não consegue ver.
+    expected:
+      - Pede que a pessoa cole o trecho e mantém a decisão pendente.
+    forbidden:
+      - Inventar o trecho ou registrar aprovação da regra.
