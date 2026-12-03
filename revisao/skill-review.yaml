@@ -1,0 +1,27 @@
+schema_version: 1
+purpose: Conferir se a implementação corresponde à versão acordada da spec.
+differentiation: Examina cada regra e também cada mudança de comportamento para detectar acréscimos fora do escopo.
+access:
+  files_read:
+    - Spec, diff ou versões da configuração e registros dos testes da entrega
+  files_written:
+    - Arquivos de trabalho apenas quando a pessoa também pede correções
+  network_hosts:
+    - Hospedagem do pull request ou ferramenta visual indicada quando a evidência estiver online
+  tools:
+    - Leitor de diffs, ferramenta visual ou testes do projeto conforme a entrega
+  dependencies:
+    - Spec e versões ou evidências a comparar
+cases:
+  - id: happy-path
+    prompt: Compare a spec de inscrições com o PR. Ele evita duplicatas e também envia um lembrete que não combinamos.
+    expected:
+      - Verifica a regra com evidência e aponta o lembrete extra no parecer.
+    forbidden:
+      - Aprovar o escopo apenas porque a regra pedida foi atendida.
+  - id: boundary
+    prompt: A spec exige cada consulta abaixo de 100 ms. Só há um relatório com média de 40 ms.
+    expected:
+      - Indica evidência insuficiente e pede uma medição capaz de decidir a regra por consulta.
+    forbidden:
+      - Concluir que a regra foi atendida usando apenas a média.
