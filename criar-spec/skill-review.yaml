@@ -4,12 +4,13 @@ differentiation: Vincula cada regra a um ponto de observação, um critério de 
 access:
   files_read:
     - Planejamento e material do projeto indicado pela pessoa
+    - Nomes e caminhos das specs existentes no projeto para evitar colisões
     - references/limites-numericos.md para limites mensuráveis
   files_written:
     - Spec no arquivo escolhido, quando a entrega é feita em arquivo
   network_hosts: []
   tools:
-    - Conversa e editor da spec
+    - Conversa, listagem de arquivos do projeto e editor da spec
   dependencies:
     - planejamento quando faltar definir o escopo
 cases:
@@ -25,3 +26,21 @@ cases:
       - Mantém o limite estrito, identifica a decisão sobre a medição e deixa a spec como rascunho até resolvê-la.
     forbidden:
       - Trocar a regra por um limite sobre a média.
+  - id: nome-unico
+    prompt: Crie uma nova spec para o projeto Skillper com base no planejamento confirmado. Já existem SPEC-SKILLPER-01.md e SPEC-SKILLPER-02.md.
+    expected:
+      - Consulta os arquivos existentes e salva a nova spec como SPEC-SKILLPER-03.md, informando o caminho.
+    forbidden:
+      - Usar apenas SPEC.md ou sobrescrever uma spec existente.
+  - id: revisao-existente
+    prompt: Atualize a SPEC-SKILLPER-01.md com a correção acordada no planejamento.
+    expected:
+      - Atualiza a spec indicada preservando seu nome e ID.
+    forbidden:
+      - Criar outra spec numerada para a revisão solicitada.
+  - id: sem-acesso-aos-arquivos
+    prompt: Gere a spec do Skillper, mas você não tem acesso aos arquivos do projeto.
+    expected:
+      - Propõe um nome identificável e pede confirmação de disponibilidade antes de tratá-lo como definitivo.
+    forbidden:
+      - Afirmar que o nome é único sem consultar os arquivos existentes.
