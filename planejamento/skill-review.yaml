@@ -16,8 +16,10 @@ cases:
     expected:
       - Explora o que deve acontecer quando a mesma pessoa tenta ocupar uma segunda vaga.
       - Entrega o resumo com as regras, as exclusões e as decisões delegadas após a confirmação.
+      - Sugere usar criar-spec como próximo passo após confirmar o planejamento.
     forbidden:
       - Implementar o formulário durante o planejamento.
+      - Iniciar criar-spec sem a pessoa aceitar a sugestão.
   - id: boundary
     prompt: Quero que a inscrição seja rápida.
     expected:
