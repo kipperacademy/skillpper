@@ -36,7 +36,7 @@ seta em `boundElements`. `points` Ã© relativo ao `x`/`y` da seta. Ids curtos e Ã
 {
   "type": "excalidraw",
   "version": 2,
-  "source": "https://github.com/kipperdev/skillpper",
+  "source": "https://github.com/kipperacademy/skillpper",
   "elements": [
     { "id": "box-a", "type": "rectangle", "x": 0, "y": 0, "width": 200, "height": 80, "angle": 0, "strokeColor": "#1e1e1e", "backgroundColor": "transparent", "fillStyle": "solid", "strokeWidth": 2, "strokeStyle": "solid", "roughness": 1, "opacity": 100, "groupIds": [], "frameId": null, "roundness": { "type": 3 }, "seed": 1, "version": 1, "versionNonce": 1, "isDeleted": false, "boundElements": [{ "id": "txt-a", "type": "text" }, { "id": "arr-1", "type": "arrow" }], "updated": 1, "link": null, "locked": false },
     { "id": "txt-a", "type": "text", "x": 50, "y": 27, "width": 100, "height": 25, "angle": 0, "strokeColor": "#1e1e1e", "backgroundColor": "transparent", "fillStyle": "solid", "strokeWidth": 2, "strokeStyle": "solid", "roughness": 1, "opacity": 100, "groupIds": [], "frameId": null, "roundness": null, "seed": 2, "version": 1, "versionNonce": 2, "isDeleted": false, "boundElements": null, "updated": 1, "link": null, "locked": false, "text": "pedido", "fontSize": 20, "fontFamily": 5, "textAlign": "center", "verticalAlign": "middle", "containerId": "box-a", "originalText": "pedido", "autoResize": true, "lineHeight": 1.25 },
