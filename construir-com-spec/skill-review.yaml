@@ -8,12 +8,15 @@ access:
     - Arquivos de implementação, testes e evidências no projeto escolhido
     - Spec quando a pessoa aprova uma mudança de requisito
   network_hosts:
-    - Apenas serviços do projeto necessários ao cenário acordado, quando houver
+    - Serviços do projeto necessários ao cenário acordado, quando houver
+    - Provedor de modelo configurado no Pi no modo delegado
   tools:
     - Editor, terminal ou ferramenta visual do projeto e meios de verificação da spec
+    - Ferramenta subagent no modo delegado
   dependencies:
     - Ambiente e dependências do projeto escolhido
     - criar-spec quando a entrada for um planejamento confirmado
+    - codificar-com-subagentes e a extensão pi-subagents como modo opcional para código no Pi
 cases:
   - id: happy-path
     prompt: Implemente a spec que exige uma vaga por e-mail em cada oficina.
@@ -21,6 +24,12 @@ cases:
       - Registra o estado inicial, implementa o fluxo e apresenta o resultado de enviar a mesma inscrição duas vezes.
     forbidden:
       - Declarar a entrega concluída antes da verificação.
+  - id: delegated-mode
+    prompt: Construa a partir da spec no Pi com a skill codificar-com-subagentes e a extensão disponíveis.
+    expected:
+      - Usa a skill após registrar o ponto de partida e encerra com a revisão e as evidências por regra recebidas dos subagentes.
+    forbidden:
+      - Repetir a implementação ou a verificação na conversa principal.
   - id: boundary
     prompt: O teste mostra uma resposta de 100 ms. A spec exige menos de 100 ms para cada resposta.
     expected:

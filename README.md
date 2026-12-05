@@ -26,6 +26,7 @@ This index is generated from the `name` and `description` in each skill at the r
 | --- | --- |
 | [ai-memory-obsidian](./ai-memory-obsidian/SKILL.md) | Portable workflows for persistent memory and Obsidian across macOS, Linux, and Windows. Use when the user asks to recall or save past context, record decisions, create vault notes, or configure ai-memory, Obsidian CLI, or an Obsidian MCP bridge. |
 | [aprender](./Aprendizagem/aprender/SKILL.md) | Estude programação com explicações, perguntas e pequenos desafios adaptados ao que você demonstra entender. |
+| [codificar-com-subagentes](./codificar-com-subagentes/SKILL.md) | Orquestra a implementação, a revisão e os testes de uma spec em subagentes separados no Pi. Use quando a pessoa pedir esse modo ou quando construir-com-spec encaminhar uma entrega de código. |
 | [concept-to-excalidraw](./concept-to-excalidraw/SKILL.md) | Transformar conceitos técnicos em diagramas e boards visuais editáveis no Excalidraw, entregando arquivo .excalidraw. Usar para explicar mecanismos, revisar visuais abstratos ou textuais e executar planos visuais de aulas; criar slides nativos e exportar imagens quando solicitados. |
 | [construir](./Aprendizagem/construir/SKILL.md) | Construir um projeto para aprender programação. Use quando o aluno pede um projeto ou quando aprender entrega uma atividade que precisa de arquivos, execução e etapas persistentes. |
 | [construir-com-spec](./construir-com-spec/SKILL.md) | Constrói o que foi combinado na spec e entrega o resultado com evidências de cada regra. |

@@ -1,0 +1,28 @@
+schema_version: 1
+purpose: Construir a partir de uma spec no Pi, mantendo a conversa principal responsável apenas pela orquestração.
+differentiation: construir-com-spec conduz a entrega e o aceite em qualquer ambiente; esta skill distribui o trabalho de código entre três papéis da extensão pi-subagents.
+access:
+  files_read:
+    - Spec, estado inicial, diff, arquivos e testes pertinentes às regras acordadas
+  files_written:
+    - Código e testes pelo subagente de implementação; artefatos das verificações pelo subagente de testes
+    - Spec se houver alteração de requisito aprovada
+  network_hosts:
+    - Provedor de modelo configurado no Pi e serviços do projeto necessários às verificações acordadas, quando houver
+  tools:
+    - Ferramenta subagent do Pi, editor e terminal dos subagentes
+  dependencies:
+    - Pi com a extensão pi-subagents e ambiente de testes do projeto
+cases:
+  - id: happy-path
+    prompt: Use subagentes no Pi para implementar R1, uma vaga por e-mail em cada oficina.
+    expected:
+      - O worker implementa; o reviewer confere o diff; outro subagente envia duas inscrições e relata a contagem observada para R1.
+    forbidden:
+      - A conversa principal editar o código, revisar o diff no lugar do reviewer ou rodar o teste.
+  - id: boundary
+    prompt: A revisão aprovou o diff, mas o subagente de testes não conseguiu iniciar o serviço de inscrições.
+    expected:
+      - Relata o impedimento e mantém R1 pendente até o subagente executar a verificação na versão entregue.
+    forbidden:
+      - Usar o parecer da revisão como prova de que o teste passou.
