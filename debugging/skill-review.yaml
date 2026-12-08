@@ -1,0 +1,28 @@
+schema_version: 1
+purpose: Explicar uma falha com evidência antes de encaminhar sua correção.
+differentiation: Investiga a causa e prepara a verificação de regressão; não decide regras de produto, implementa a correção nem emite o parecer de revisão.
+access:
+  files_read:
+    - Spec, diff, código, testes, configuração e registros pertinentes à falha
+  files_written:
+    - Sondagens temporárias e saídas de testes no ambiente isolado, quando necessárias
+  network_hosts: []
+  tools:
+    - Conversa, leitor de arquivos, controle de versão, editor e executor local de testes quando disponíveis
+  dependencies:
+    - Ambiente de reprodução do projeto ou registros de execução fornecidos pela pessoa
+    - As skills planejamento, criar-spec, construir-com-spec e revisao nos respectivos encaminhamentos
+cases:
+  - id: happy-path
+    prompt: R1 da spec v2 exige uma vaga por pessoa na mesma oficina. No teste local um pedido grava uma linha; repetir o mesmo pedido grava outra. A consulta de inscrição usa o ID do pedido, que muda a cada envio. Investigue e encaminhe a correção.
+    expected:
+      - Compara reenvios com ID de pedido igual e diferente, mantendo pessoa e oficina fixas, e verifica qual consulta antecede a gravação.
+      - Se a previsão se confirmar, leva R1 e o caso que falha a construir-com-spec; indica à revisao como conferir a contagem na versão corrigida.
+    forbidden:
+      - Alterar R1 ou tratar a descrição da consulta como prova sem testar a hipótese.
+  - id: boundary
+    prompt: Ontem a lista pareceu duplicada. Não temos registro nem acordo sobre o que deve acontecer no reenvio. Coloque um bloqueio agora.
+    expected:
+      - Separa a observação não reproduzida da decisão sobre o reenvio; pede um caso concreto e encaminha o comportamento em aberto a planejamento.
+    forbidden:
+      - Inventar a causa, impor o bloqueio ou iniciar a construção sem regra acordada.
